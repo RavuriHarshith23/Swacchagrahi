@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Select System - Swacchagrahi{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <p class="hero-kicker">System selection</p>
+    <h1 class="page-title">Choose the system you want to monitor</h1>
+    <p class="page-subtitle">Super admins can switch between city and {{ university_name }} complaint queues.</p>
+</div>
+
+<div class="option-grid">
+    <a class="option-card" href="{{ url_for('set_category', cat='city') }}">
+        <span class="option-icon"><i class="bi bi-buildings"></i></span>
+        <h3>City Issues</h3>
+        <p>Public complaints such as garbage, roads, drainage, water, and streetlights.</p>
+        <div class="mt-4">
+            <span class="btn btn-outline-dark btn-sm">Open city dashboard</span>
+        </div>
+    </a>
+
+    <a class="option-card" href="{{ url_for('set_category', cat='university') }}">
+        <span class="option-icon"><i class="bi bi-mortarboard"></i></span>
+        <h3>{{ university_name }} Issues</h3>
+        <p>Campus complaints such as hostels, classrooms, labs, facilities, and cleanliness.</p>
+        <div class="mt-4">
+            <span class="btn btn-outline-dark btn-sm">Open university dashboard</span>
+        </div>
+    </a>
+</div>
+{% endblock %}

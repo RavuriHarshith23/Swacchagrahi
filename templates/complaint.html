@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint - Swacchagrahi{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-4">
+            <p class="hero-kicker">{{ category_label }}</p>
+            <h1 class="page-title">Submit a new complaint</h1>
+            <p class="page-subtitle">Add enough detail for the admin team to understand and resolve the issue quickly.</p>
+        </div>
+
+        <div class="content-panel">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="reporter">Reporter</label>
+                        <input id="reporter" type="text" class="form-control" value="{{ session['user'] }}" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="severity">Severity</label>
+                        <select id="severity" name="severity" class="form-select" required>
+                            <option value="">Select severity</option>
+                            {% for severity in severity_options %}
+                                <option value="{{ severity }}">{{ severity }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="title">Complaint title</label>
+                        <input id="title" type="text" name="title" class="form-control" placeholder="Example: Garbage not collected near main gate" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="location">Location</label>
+                        <input id="location" type="text" name="location" class="form-control" placeholder="Street, building, hostel block, or landmark" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea id="description" name="description" class="form-control" rows="5" placeholder="Describe the problem, when it started, and any safety concerns." required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="image">Image proof</label>
+                        <input id="image" type="file" name="image" class="form-control" accept="image/*">
+                        <div class="form-text">Allowed formats: png, jpg, jpeg, gif, webp, avif. Maximum size is configured by the app.</div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 justify-content-between mt-4">
+                    <a class="btn btn-outline-dark" href="{{ url_for('dashboard') }}">Cancel</a>
+                    <button class="btn btn-primary" type="submit">Submit complaint</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

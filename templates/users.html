@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}User Management - Swacchagrahi{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <p class="hero-kicker">Super admin controls</p>
+        <h1 class="page-title">User management</h1>
+        <p class="page-subtitle">Assign citizens, students, city admins, university admins, and super admins.</p>
+    </div>
+    <a class="btn btn-outline-dark" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</div>
+
+<div class="content-panel mb-4">
+    <h2 class="h5 fw-bold mb-2">Role guide</h2>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4"><strong>Citizen</strong><br><span class="subtle-text">Own city complaints only.</span></div>
+        <div class="col-md-6 col-lg-4"><strong>Student</strong><br><span class="subtle-text">Own {{ university_name }} complaints only.</span></div>
+        <div class="col-md-6 col-lg-4"><strong>City Admin</strong><br><span class="subtle-text">All city complaints.</span></div>
+        <div class="col-md-6 col-lg-4"><strong>University Admin</strong><br><span class="subtle-text">All {{ university_name }} complaints.</span></div>
+        <div class="col-md-6 col-lg-4"><strong>Super Admin</strong><br><span class="subtle-text">All dashboards and user roles.</span></div>
+    </div>
+</div>
+
+<div class="content-panel p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Current Role</th>
+                <th class="text-end">Update Role</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for user in users %}
+                <tr>
+                    <td class="fw-semibold">{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <span class="status-badge status-in-progress">{{ role_label(user.role) }}</span>
+                    </td>
+                    <td class="text-end">
+                        {% if user.email == session.get('email') %}
+                            <span class="text-muted">Current account</span>
+                        {% else %}
+                            <form method="POST" action="{{ url_for('update_user_role') }}" class="d-flex gap-2 justify-content-end">
+                                <input type="hidden" name="email" value="{{ user.email }}">
+                                <select name="role" class="form-select form-select-sm" style="max-width: 220px;">
+                                    {% for option in role_options %}
+                                        <option value="{{ option }}" {% if option == user.role %}selected{% endif %}>{{ role_label(option) }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-sm btn-primary" type="submit">Save</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-state">
+                            <h2 class="h5 fw-bold">No users found</h2>
+                            <p>Registered users will appear here.</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

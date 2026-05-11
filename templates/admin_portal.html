@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal - Swacchagrahi{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-panel">
+        <p class="hero-kicker">Secure access</p>
+        <h1 class="h3 fw-bold mb-2">Admin Portal</h1>
+        <p class="subtle-text mb-4">
+            Login here if you are a city admin, {{ university_name }} admin, or super admin.
+        </p>
+
+        <div class="workflow-list mb-4">
+            <li>
+                <span class="step-dot">C</span>
+                <div><strong>City Admin</strong><br><span class="subtle-text">Manages public city complaints.</span></div>
+            </li>
+            <li>
+                <span class="step-dot">U</span>
+                <div><strong>University Admin</strong><br><span class="subtle-text">Manages {{ university_name }} complaints.</span></div>
+            </li>
+            <li>
+                <span class="step-dot">S</span>
+                <div><strong>Super Admin</strong><br><span class="subtle-text">Manages users and platform-level access.</span></div>
+            </li>
+        </div>
+
+        <a class="btn btn-primary w-100" href="{{ url_for('login', portal='admin') }}">Admin login</a>
+
+        {% if not has_admin %}
+            <div class="alert alert-warning mt-4 mb-0">
+                No admin account exists yet.
+                <a href="{{ url_for('setup_admin') }}">Create first super admin</a>.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

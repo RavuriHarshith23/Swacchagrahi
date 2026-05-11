@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Swacchagrahi{% endblock %}
+
+{% block content %}
+{% set portal = portals.get(portal_name or '') %}
+<section class="auth-wrap">
+    <div class="auth-panel">
+        <div class="mb-4 text-center">
+            <p class="hero-kicker">{{ portal.label if portal else "Login" }}</p>
+            <h1 class="h3 fw-bold mb-2">Welcome back</h1>
+            <p class="subtle-text">
+                {% if portal_name == 'admin' %}
+                    Login with an approved admin account.
+                {% elif portal %}
+                    {{ portal.description }}
+                {% else %}
+                    Choose a portal from the home page for the clearest experience.
+                {% endif %}
+            </p>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <input type="hidden" name="portal" value="{{ portal_name or '' }}">
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input id="email" type="email" name="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input id="password" type="password" name="password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+        </form>
+
+        {% if portal_name in ['citizen', 'student'] %}
+            <p class="text-center mt-4 mb-0">
+                New here? <a href="{{ url_for('register', portal=portal_name) }}">Create {{ portal.label|lower }} account</a>
+            </p>
+        {% elif portal_name == 'admin' %}
+            <p class="text-center mt-4 mb-0">
+                Admin accounts are created by the super admin.
+            </p>
+        {% else %}
+            <div class="d-grid gap-2 mt-4">
+                <a class="btn btn-outline-dark" href="{{ url_for('home') }}">Choose portal</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

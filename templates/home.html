@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Swacchagrahi - Complaint Resolution Platform{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div>
+        <div class="hero-kicker">Audisankara University and public issue resolution</div>
+        <h1 class="hero-title">Choose your portal. Report clearly. Resolve faster.</h1>
+        <p class="hero-copy">
+            Swacchagrahi separates the experience for citizens, students, and administrators so every
+            user lands in the right dashboard with the right responsibilities.
+        </p>
+    </div>
+
+    <div class="hero-panel">
+        <h2 class="h5 fw-bold mb-3">Final workflow</h2>
+        <ul class="workflow-list">
+            <li>
+                <span class="step-dot">1</span>
+                <div><strong>Choose portal</strong><br><span class="subtle-text">Citizen, student, or admin.</span></div>
+            </li>
+            <li>
+                <span class="step-dot">2</span>
+                <div><strong>Submit or manage</strong><br><span class="subtle-text">Users report issues; admins review and update them.</span></div>
+            </li>
+            <li>
+                <span class="step-dot">3</span>
+                <div><strong>Track status</strong><br><span class="subtle-text">Pending, In Progress, Resolved, or Rejected.</span></div>
+            </li>
+            <li>
+                <span class="step-dot">4</span>
+                <div><strong>Close the loop</strong><br><span class="subtle-text">Admin notes and email updates keep reporters informed.</span></div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section class="portal-grid mt-4">
+    <a class="portal-card portal-card-city" href="{{ url_for('portal', portal_name='citizen') }}">
+        <span class="option-icon"><i class="bi bi-buildings"></i></span>
+        <h2>Citizen Portal</h2>
+        <p>Report public city issues such as roads, drainage, garbage, water, and streetlights.</p>
+        <span class="btn btn-primary mt-3">Continue as citizen</span>
+    </a>
+
+    <a class="portal-card portal-card-university" href="{{ url_for('portal', portal_name='student') }}">
+        <span class="option-icon"><i class="bi bi-mortarboard"></i></span>
+        <h2>Student Portal</h2>
+        <p>Report {{ university_name }} campus issues such as hostels, classrooms, labs, facilities, and cleanliness.</p>
+        <span class="btn btn-primary mt-3">Continue as student</span>
+    </a>
+
+    <a class="portal-card portal-card-admin" href="{{ url_for('admin_portal') }}">
+        <span class="option-icon"><i class="bi bi-shield-lock"></i></span>
+        <h2>Admin Portal</h2>
+        <p>Secure dashboard for city admins, university admins, and super admins to resolve and monitor issues.</p>
+        <span class="btn btn-outline-dark mt-3">Open admin portal</span>
+    </a>
+</section>
+{% endblock %}

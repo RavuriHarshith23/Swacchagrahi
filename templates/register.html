@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - Swacchagrahi{% endblock %}
+
+{% block content %}
+{% set portal = portals.get(portal_name or '') %}
+<section class="auth-wrap">
+    <div class="auth-panel">
+        <div class="mb-4 text-center">
+            <p class="hero-kicker">{{ portal.label if portal else "Create account" }}</p>
+            <h1 class="h3 fw-bold mb-2">Create account</h1>
+            <p class="subtle-text">
+                {% if portal %}
+                    {{ portal.description }}
+                {% else %}
+                    Select whether this account is for city complaints or university complaints.
+                {% endif %}
+            </p>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% if portal_name in ['citizen', 'student'] %}
+                <input type="hidden" name="role" value="{{ portal.role }}">
+            {% else %}
+                <div class="mb-3">
+                    <label class="form-label" for="role">Account type</label>
+                    <select id="role" name="role" class="form-select" required>
+                        <option value="citizen">Citizen - city complaints</option>
+                        <option value="student">Student - {{ university_name }} complaints</option>
+                    </select>
+                </div>
+            {% endif %}
+            <div class="mb-3">
+                <label class="form-label" for="name">Full name</label>
+                <input id="name" type="text" name="name" class="form-control" placeholder="Your name" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input id="email" type="email" name="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input id="password" type="password" name="password" class="form-control" placeholder="Create a password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Create account</button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already registered?
+            <a href="{{ url_for('login', portal=portal_name) if portal_name else url_for('login') }}">Login</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

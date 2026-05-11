@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dashboard_title }} - Swacchagrahi{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <p class="hero-kicker">{{ category_label }}</p>
+        <h1 class="page-title">{{ dashboard_title }}</h1>
+        <p class="page-subtitle">{{ dashboard_subtitle }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        {% if can_switch_system %}
+            <a class="btn btn-outline-dark" href="{{ url_for('category') }}">Switch system</a>
+        {% endif %}
+        {% if can_submit %}
+            <a class="btn btn-primary" href="{{ url_for('complaint') }}">Submit complaint</a>
+        {% endif %}
+        {% if can_manage_users(session.get('role')) %}
+            <a class="btn btn-outline-dark" href="{{ url_for('users') }}">Manage users</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="metric-grid mb-4">
+    <div class="metric-card">
+        <div class="metric-label">Total</div>
+        <div class="metric-value">{{ total }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Pending</div>
+        <div class="metric-value">{{ pending }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">In progress</div>
+        <div class="metric-value">{{ in_progress }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Resolved</div>
+        <div class="metric-value">{{ resolved }}</div>
+    </div>
+</div>
+
+<div class="content-panel mb-4">
+    <form method="GET" action="{{ url_for('dashboard') }}" class="row g-3 align-items-end">
+        <div class="col-lg-5">
+            <label class="form-label" for="search">Search</label>
+            <input id="search" type="text" name="search" class="form-control" placeholder="Reference, title, location, or status" value="{{ request.args.get('search', '') }}">
+        </div>
+        <div class="col-md-3 col-lg-2">
+            <label class="form-label" for="status">Status</label>
+            <select id="status" name="status" class="form-select">
+                <option value="">All status</option>
+                {% for status in status_options %}
+                    <option value="{{ status }}" {% if request.args.get('status') == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 col-lg-2">
+            <label class="form-label" for="severity">Severity</label>
+            <select id="severity" name="severity" class="form-select">
+                <option value="">All severity</option>
+                {% for severity in severity_options %}
+                    <option value="{{ severity }}" {% if request.args.get('severity') == severity %}selected{% endif %}>{{ severity }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 col-lg-3 d-flex gap-2">
+            <button class="btn btn-primary flex-fill" type="submit">Apply filters</button>
+            <a class="btn btn-outline-dark" href="{{ url_for('dashboard') }}">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="content-panel p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Complaint</th>
+                <th>System</th>
+                <th>Status</th>
+                <th>Severity</th>
+                <th>Submitted</th>
+                {% if can_view_reporter %}
+                    <th>Reporter</th>
+                {% endif %}
+                <th>Image</th>
+                <th class="text-end">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% if complaints %}
+                {% for complaint in complaints %}
+                    <tr>
+                        <td class="fw-bold">{{ complaint.complaint_id }}</td>
+                        <td>
+                            <div class="fw-semibold">{{ complaint.title }}</div>
+                            <div class="small text-muted">{{ complaint.location }}</div>
+                        </td>
+                        <td>{{ "City" if complaint.category == "city" else university_name }}</td>
+                        <td>
+                            <span class="status-badge status-{{ complaint.status|lower|replace(' ', '-') }}">{{ complaint.status }}</span>
+                        </td>
+                        <td>
+                            <span class="severity-{{ complaint.severity|lower }}">{{ complaint.severity }}</span>
+                        </td>
+                        <td>{{ complaint.created_at }}</td>
+                        {% if can_view_reporter %}
+                            <td>{{ complaint.user_email }}</td>
+                        {% endif %}
+                        <td>
+                            {% if complaint.image %}
+                                <a href="{{ url_for('static', filename='uploads/' + complaint.image) }}" target="_blank" rel="noopener">
+                                    <img class="complaint-thumb" src="{{ url_for('static', filename='uploads/' + complaint.image) }}" alt="Complaint image">
+                                </a>
+                            {% else %}
+                                <span class="text-muted">No image</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-dark" href="{{ url_for('complaint_detail', complaint_pk=complaint.id) }}">View</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="{% if can_view_reporter %}9{% else %}8{% endif %}">
+                        <div class="empty-state">
+                            <h2 class="h5 fw-bold">No complaints found</h2>
+                            <p>Try changing filters or submit a new complaint for this portal.</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

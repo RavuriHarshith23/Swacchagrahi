@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Create First Admin - Swacchagrahi{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-panel">
+        <p class="hero-kicker">First-time setup</p>
+        <h1 class="h3 fw-bold mb-2">Create super admin</h1>
+        <p class="subtle-text mb-4">
+            Use this once after deployment to create the first admin who can manage roles from the UI.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label" for="name">Admin name</label>
+                <input id="name" type="text" name="name" class="form-control" placeholder="Super Admin" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email">Admin email</label>
+                <input id="email" type="email" name="email" class="form-control" placeholder="admin@example.com" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input id="password" type="password" name="password" class="form-control" placeholder="Create a strong password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Create super admin</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

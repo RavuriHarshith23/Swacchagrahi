@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ code }} - Swacchagrahi{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-panel text-center">
+        <p class="hero-kicker">Error {{ code }}</p>
+        <h1 class="h3 fw-bold mb-3">{{ message }}</h1>
+        <p class="subtle-text mb-4">Return to your dashboard or choose a system again.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            {% if session.get('user') %}
+                <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a class="btn btn-outline-dark" href="{{ url_for('category') }}">Switch system</a>
+            {% else %}
+                <a class="btn btn-primary" href="{{ url_for('home') }}">Home</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
